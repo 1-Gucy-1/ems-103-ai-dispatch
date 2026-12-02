@@ -1,9 +1,9 @@
 {
  "accuracy": 0.945,
  "recall_critical": 1.0,
- "auto_share": 0.69,
- "auto_accuracy": 0.957,
+ "auto_share": 0.71,
+ "auto_accuracy": 0.915,
  "auto_under_triage": 1,
- "to_human": 57,
+ "to_human": 53,
  "rejected": 5
 }

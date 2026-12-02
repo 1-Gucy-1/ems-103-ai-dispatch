@@ -1,0 +1,65 @@
+digraph G {
+  graph [layout=neato, splines=line, bgcolor=white, pad=0.3, dpi=170, outputorder=nodesfirst];
+  node [fontname="DejaVu Sans", fontsize=14, shape=box, style="rounded,filled", fillcolor="#EAF2FB", color="#2E5C8A", penwidth=1.3, margin="0.12,0.06"];
+  edge [color="#555555", arrowsize=0.8, penwidth=1.3, fontname="DejaVu Sans", fontsize=12];
+
+  /* смуги етапів */
+  node [shape=box, style="filled", fillcolor="#F6F8FB", color="#F6F8FB", label="", fixedsize=true, width=29.4];
+  b1 [pos="10.3,14!", height=1.25]; b3 [pos="10.3,8.5!", height=1.9]; b5 [pos="10.3,3.4!", height=2.0];
+
+  node [shape=plaintext, style="", fixedsize=false, width=0, height=0, margin=0, fontsize=15, fontname="DejaVu Sans Bold", fontcolor="#2E5C8A"];
+  s1 [label="① Користувачі", pos="-3.0,14!"];
+  s2 [label="② Компоненти", pos="-3.0,11.5!"];
+  s3 [label="③ Дані", pos="-3.0,8.5!"];
+  s4 [label="④ Компонент ШІ", pos="-3.0,6!"];
+  s5 [label="⑤ Рішення", pos="-3.0,3.4!"];
+  s6 [label="⑥ Результат", pos="-3.0,0.9!"];
+
+  node [shape=box, fontname="DejaVu Sans", fontsize=14, fontcolor=black, margin="0.12,0.06", color="#2E5C8A", fillcolor="#FFFFFF", style="rounded,filled,bold"];
+  u1 [label="Абонент", pos="0,14!"];
+  u2 [label="Диспетчер /\nстарший диспетчер", pos="6.5,14!"];
+  u3 [label="Бригада ЕМД\n(планшет)", pos="13,14!"];
+  u4 [label="Керівництво\nцентру, ДОЗ / МОЗ", pos="16.25,14!"];
+  e1 [label="Оператор\nмобільного зв'язку", fillcolor="#E8F4E8", color="#3E7A3E", style="rounded,filled", pos="3.25,14!"];
+
+  node [fillcolor="#EAF2FB", style="rounded,filled", penwidth=1.3];
+  c1 [label="1. Модуль прийому\nвикликів", pos="0,11.5!"];
+  c2 [label="2. Модуль\nspeech-to-text", pos="3.25,11.5!"];
+  c3 [label="3. АРМ диспетчера\n(картка, анкета)", pos="6.5,11.5!"];
+  c6 [label="6. Модуль управління\nбригадами", pos="13,11.5!"];
+  c8 [label="8. Модуль аналітики\nі звітності", pos="16.25,11.5!"];
+  c7 [label="7. Шлюз\nінтеграцій", pos="19.5,11.5!"];
+  c4 [label="4. Ядро обробки викликів\nкартка виклику (атрибути ПР-2):\ntranscript, complaint, patient_age,\npatient_sex, conscious, breathing", fillcolor="#D6E4F3", penwidth=1.8, pos="9.75,8.5!"];
+  c5 [label="5. ШІ-модуль\nкласифікація терміновості (DP-03) — прототип ПР-6\nдетектор зупинки серця (DP-04)\nпрогноз ETA і попиту, рекомендації, аномалії, дублікати викликів", fillcolor="#2E5C8A", fontcolor=white, penwidth=2, pos="9.75,6!"];
+
+  node [shape=box, fillcolor="#E8F4E8", color="#3E7A3E", style="rounded,filled"];
+  x1 [label="Служби 101 / 102", pos="23.2,13.2!"];
+  x2 [label="ЕСОЗ", pos="23.2,12.1!"];
+  x3 [label="Лікарні (API)", pos="23.2,11.0!"];
+  x4 [label="Карти, трафік, погода", pos="23.2,9.9!"];
+
+  node [shape=cylinder, fillcolor="#FFF4E0", color="#B7791F", style="filled"];
+  d1 [label="БД викликів\n(оперативна)", pos="3.25,8.5!"];
+  d2 [label="Сховище\nісторичних даних", pos="16.25,8.5!"];
+  d3 [label="Журнал аудиту\nпропозиція ШІ, впевненість,\nверсія моделі, рішення людини", pos="16.25,0.9!"];
+
+  node [shape=box, style="rounded,filled", color="#2E5C8A"];
+  dec [label="Правила використання результату (ядро 4, DP-03)\l≥ 0,7 «критичний», «екстрений»; ≥ 0,9 «неекстрений», «непрофільний» → категорія підставлена\l0,5 … поріг → поле порожнє, дві найімовірніші категорії як підказка\l< 0,5, бракує даних або анкета «невідомо» → результат відхилено\lчервоні ознаки → не нижче «екстреного», підтвердження обов'язкове\l", fillcolor="#D6E4F3", pos="7.3,3.4!"];
+  hum [label="Диспетчер (АРМ 3)\nпідтверджує або змінює\nкатегорію (з причиною)", fillcolor="#FFFFFF", style="rounded,filled,bold", penwidth=2, pos="16.25,3.4!"];
+  r1 [label="Фінальна категорія → черга за пріоритетом\n→ наряд і маршрут на планшет бригади (модуль 6)\nнорматив доїзду: 10 хв критичні, 20 хв екстрені", fillcolor="#E8F4E8", color="#3E7A3E", pos="7.3,0.9!"];
+
+  u1 -> c1 [xlabel="дзвінок"]; e1 -> c1 [xlabel="геолокація"];
+  u2 -> c3 [dir=both]; u3 -> c6 [dir=both]; c8 -> u4 [xlabel="звіти"];
+  c1 -> c2 [xlabel="аудіо"];
+  c1 -> c4; c2 -> c4 [xlabel="транскрипт"]; c3 -> c4 [dir=both, xlabel="анкета"];
+  c6 -> c4 [dir=both]; c7 -> c4 [dir=both];
+  c4 -> d1 [dir=both];
+  d1 -> d2 [style=invis];
+  d2 -> c8; d2 -> c5 [style=dashed, xlabel="навчання"];
+  x1 -> c7 [dir=both]; x2 -> c7; x3 -> c7 [dir=both]; x4 -> c7;
+  c4 -> c5 [xlabel="дані виклику"];
+  c5 -> dec [xlabel="категорія, впевненість,\nключові ознаки"];
+  dec -> hum [xlabel="пропозиція"];
+  hum -> r1 [xlabel="фінальна категорія"];
+  hum -> d3 [xlabel="рішення"];
+}
